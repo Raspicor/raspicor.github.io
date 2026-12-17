@@ -331,7 +331,9 @@ Samsung Health·Apple Health 데이터 연동 기반 모바일 건강 관리 앱
 
 건강 관리 앱은 홈 화면 진입 시 건강 데이터 접근 권한 확인과 데이터 동기화 등 여러 업무 처리가 반복됩니다. 화면 계층이 개별 업무 객체에 직접 의존하는 구조를 줄이기 위해 Mediator와 Command/Query Handler를 적용했습니다.
 
-- **신규 앱 아키텍처:** Clean Architecture 기반 Melos 모노레포를 7개 패키지로 구성하고, Handler 단위로 업무 처리 진입점과 계층별 책임을 분리.
+- **패키지 구성:** 사내 Flutter 앱의 5개 패키지(app·presentation·domain·data·resource) 컨벤션을 유지하면서 요구사항에 맞춰 2개 패키지를 추가해 7개로 구성하고, 이후 Melos로 멀티 패키지 관리 환경 구축.
+  - **health_module:** 기획 단계의 필수 요구사항인 Samsung Health·HealthKit 연동의 기술적 리스크를 먼저 검증하고 플랫폼별 구현을 분리.
+  - **application:** Mediator 기반 Command·Handler로 기능 간 직접 의존성 감소.
 - **외부 SDK 도입:** Samsung Health SDK의 서비스 적용을 위한 파트너십 체결 과정 주도 및 기술 요구사항 대응.
 - **Flutter Plugin 재구성:** 기존 오픈소스 건강 데이터 플러그인의 Native 연동 구조를 분석하고 Android 조회 구현을 Samsung Health SDK 기반으로 교체해 Flutter에서 활용할 수 있도록 구현.
 - **플랫폼별 구현 격리:** Android Samsung Health SDK와 iOS HealthKit의 권한·데이터 조회 차이를 공통 Dart 인터페이스 뒤로 격리.
@@ -342,6 +344,8 @@ Samsung Health·Apple Health 데이터 연동 기반 모바일 건강 관리 앱
 
 Mediator는 화면 계층과 업무 처리 객체 사이의 직접적인 의존성을 줄이고, Handler는 기능별 처리 진입점을 제공합니다. 반면 단순 기능에도 파일 수와 간접 호출이 증가하며 패키지 간 의존성 관리 비용이 발생합니다.
 
+서비스 의존성은 GetIt으로, UI 상태는 Riverpod으로 관리했습니다. 테스트에서는 전역 GetIt 등록을 직접 교체하는 방식으로 의존성을 구성해 테스트 환경 설정에 추가 비용이 발생했고, 이를 통해 의존성 관리 방식과 함께 테스트에서의 교체 가능성과 격리 비용도 고려해야 한다는 점을 경험했습니다.
+
 ### 확장 및 기술 이관
 
 전체 Handler 약 86개 중 후임 개발자가 약 65개를 기존 구조에 맞춰 추가했습니다. 초기 설계와 배포 체계를 후임 개발자가 이어받아 2026.09 정식 출시했습니다.
@@ -349,6 +353,6 @@ Mediator는 화면 계층과 업무 처리 객체 사이의 직접적인 의존�
 백그라운드 동기화는 후임 개발자가 구현했으며 구조 및 수정 방향 검토에 참여했습니다.
 {: .note}
 
-**기술:** Flutter · Dart · Riverpod · Melos · Mediator · Retrofit · Kotlin · Flutter Plugin · Samsung Health SDK · HealthKit · Firebase · Fastlane
+**기술:** Flutter · Dart · Riverpod · GetIt · Melos · Mediator · Retrofit · Kotlin · Flutter Plugin · Samsung Health SDK · HealthKit · Firebase · Fastlane
 
 </article>
