@@ -27,7 +27,7 @@
 <text x="775" y="118">포그라운드 서비스</text><text x="775" y="288">포그라운드 서비스</text>
 <text x="188" y="174">발송</text>
 <text x="605" y="122">사내 Wi-Fi</text><text x="605" y="292">사내 Wi-Fi</text>
-<text x="450" y="350">ID 발급부터 커밋까지 DB 잠금으로 직렬화 · 각 WAS가 1초마다 새 알림 조회 (기기의 접속도 L4를 거침)</text>
+<text x="450" y="350">ID 발급부터 커밋까지 DB Lock으로 직렬화 · 각 WAS가 1초마다 새 알림 조회 (기기의 접속도 L4를 거침)</text>
 </g>
 <g fill="none" stroke="#5b6b7b" stroke-width="2">
 <path d="M160 185H212" marker-end="url(#g)"/>
