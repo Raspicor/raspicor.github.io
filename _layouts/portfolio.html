@@ -39,6 +39,8 @@
   th, td { padding: 12px 16px; border-bottom: 1px solid var(--line); }
   article > ul:not([class]) li, article > ol:not([class]) li { margin-bottom: 8px; }
   td, th { overflow-wrap: break-word; word-break: keep-all; }
+  .diagram { overflow-x: auto; }
+  .diagram img { display: block; width: 100%; min-width: 640px; height: auto; }
   .toolbar { max-width: 900px; margin: 16px auto; display: flex; justify-content: flex-end; padding: 0 12px; }
   .toolbar button { background: #fff; color: var(--ink); border: 1px solid #ccd6df; border-radius: 8px; padding: 10px 16px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
   .toolbar button:hover { background: #f4f7fa; }
@@ -58,6 +60,7 @@
     h2, h3, h4 { break-after: avoid; }
     .stats { margin: 20px 0; gap: 12px; } .stats li { padding: 14px 20px; } .stats strong { font-size: 1.9rem; }
     table, .flow, li { break-inside: avoid; }
+    .diagram { overflow: visible; break-inside: avoid; } .diagram img { min-width: 0; }
     article { box-shadow: none; padding: 0; margin: 0; break-after: page; }
     article:last-child { break-after: auto; }
   }
